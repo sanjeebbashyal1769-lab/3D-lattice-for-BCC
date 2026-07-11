@@ -1,0 +1,39 @@
+#3D lattice BCC
+import numpy as np
+import matplotlib.pyplot as plt
+
+a = 1.0    # lattice constant
+n = 5      # number of unit cells along each direction
+
+# corner atoms
+x = np.arange(n) * a
+y = np.arange(n) * a
+z = np.arange(n) * a
+X, Y, Z = np.meshgrid(x, y, z)
+corners_x = X.flatten()
+corners_y = Y.flatten()
+corners_z = Z.flatten()
+
+# body-center atoms
+xc = np.arange(n) * a + a/2
+yc = np.arange(n) * a + a/2
+zc = np.arange(n) * a + a/2
+Xc, Yc, Zc = np.meshgrid(xc, yc, zc)
+centers_x = Xc.flatten()
+centers_y = Yc.flatten()
+centers_z = Zc.flatten()
+
+fig = plt.figure(figsize=(7, 7))
+ax = fig.add_subplot(111, projection='3d')
+
+ax.scatter3D(corners_x, corners_y, corners_z, color='blue', s=30, label='corner atoms')
+ax.scatter3D(centers_x, centers_y, centers_z, color='red', s=30, label='body-center atoms')
+
+ax.set_xlabel('x')
+ax.set_ylabel('y')
+ax.set_zlabel('z')
+ax.set_title(f'BCC lattice, {n}x{n}x{n} unit cells, a={a}')
+ax.legend()
+
+plt.savefig('bcc_lattice.png')
+plt.show()
